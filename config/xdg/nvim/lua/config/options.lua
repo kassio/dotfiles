@@ -20,11 +20,7 @@ opt.backup = false
 opt.cindent = true
 opt.cdhome = true
 opt.cmdheight = 0
-opt.colorcolumn = {
-  80,
-  100,
-  120,
-}
+opt.colorcolumn = '80,100,120'
 opt.complete:remove('t')
 opt.completeopt = {
   'menu',
