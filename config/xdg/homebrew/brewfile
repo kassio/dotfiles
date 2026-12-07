@@ -1,6 +1,6 @@
 tap "anomalyco/tap"
 tap "mike-engel/jwt-cli"
-brew "anomalyco/tap/opencode"
+brew "anomalyco/tap/opencode-v2"
 brew "bash"
 brew "bash-completion"
 brew "bat"
