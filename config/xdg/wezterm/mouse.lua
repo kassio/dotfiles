@@ -10,13 +10,13 @@ return {
       {
         event = { Down = { streak = 1, button = { WheelUp = 1 } } },
         mods = 'NONE',
-        action = wezterm.action.ScrollByLine(-20),
+        action = wezterm.action.ScrollByLine(-5),
       },
       -- scrolling down
       {
         event = { Down = { streak = 1, button = { WheelDown = 1 } } },
         mods = 'NONE',
-        action = wezterm.action.ScrollByLine(20),
+        action = wezterm.action.ScrollByLine(5),
       },
       { -- open selection/link
         event = { Up = { streak = 1, button = 'Left' } },
