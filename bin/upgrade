@@ -1,7 +1,9 @@
 #!/usr/bin/env zsh
 
 basepath="$(dirname "$(realpath "$0")")"
+upgraders_path="${basepath}/upgraders"
 
+available_tools=("${upgraders_path}/*"(N.))
 tools=(
   "repos_sync"
   "apple"
@@ -43,7 +45,7 @@ parse_args() {
 execute() {
   local tool="${1}"; shift
 
-  "${basepath}/upgraders/${tool}" "$@"
+  "${upgraders_path}/${tool}" "$@"
 }
 
 if [ "${1}" = "-h" ] || [ "${1}" = "--help" ]; then
@@ -59,6 +61,12 @@ initial_ts=$(date +%s)
 if [ "${only}" != "" ]; then
   execute "${only}" "$@"
 else
+  if (( ${#tools} != ${#available_tools} )); then
+    printc -c 9 "» Some upgrading tools are not configured\n"
+    echo "You have ${#tools} tools configured but ${#available_tools} tools in total"
+    exit -1;
+  fi
+
   for tool in "${tools[@]}"; do
     if [[ "${except}" != *"${tool}"* ]]; then
       execute "${tool}" "$@"
