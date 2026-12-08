@@ -11,6 +11,7 @@ tools=(
   "delta"
   "zsh_plugins"
   "quarentine"
+  "tool_manager"
   "nvim"
   "wezterm"
   "1password"
