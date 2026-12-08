@@ -22,7 +22,7 @@ _nvim --headless "+Lazy! update" +qa
 
 echo ""
 subtitle "update treesitter"
-_nvim --headless "+TSUpdateSync" +qa
+_nvim --headless "+TSUpdate" +qa
 
 echo ""
 subtitle "update lsp/lint/formatter/debugger tools"
