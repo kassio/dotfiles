@@ -12,7 +12,15 @@ mise completion bash --include-bash-completion-lib > /etc/bash_completion.d/mise
 
 subtitle "[tool_manager] ensure basic required tools"
 # Some global tooling for lsp and other tools
-mise use -g ruby@latest
+mise use -g ruby@latest \
+  gem:irb \
+  gem:bundler \
+  gem:debug \
+  gem:pry-shell \
+  gem:neovim \
+  gem:rcodetools \
+  gem:fastri \
+  gem:rails
 mise use -g rust@latest
 mise use -g node@latest
 mise use -g go@latest
