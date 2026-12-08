@@ -7,12 +7,15 @@ fi
 
 subtitle "[tool_manager] ensure autocompletion"
 # This requires bash-completion to be installed
-mkdir -p /etc/bash_completion.d/
-mise completion bash --include-bash-completion-lib > /etc/bash_completion.d/mise
+mkdir -p "${HOMEBREW_PREFIX}/etc/bash_completion.d/"
+mise completion bash --include-bash-completion-lib > "${HOMEBREW_PREFIX}/etc/bash_completion.d/mise"
 
 subtitle "[tool_manager] ensure basic required tools"
 # Some global tooling for lsp and other tools
-mise use -g ruby@latest
+grep -v '^[[:space:]]*$' ${RUBY_DEFAULT_PACKAGES_FILE} |
+  sed 's/^/gem:/' |
+  paste -sd' ' - |
+  xargs mise use -g ruby@latest
 mise use -g rust@latest
 mise use -g node@latest
 mise use -g go@latest
