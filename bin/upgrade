@@ -3,7 +3,6 @@
 basepath="$(dirname "$(realpath "$0")")"
 upgraders_path="${basepath}/upgraders"
 
-available_tools=("${upgraders_path}/*"(N.))
 tools=(
   "repos_sync"
   "apple"
@@ -61,7 +60,8 @@ initial_ts=$(date +%s)
 if [ "${only}" != "" ]; then
   execute "${only}" "$@"
 else
-  if (( ${#tools} != ${#available_tools} )); then
+  available_tools="$(find -f "${upgraders_path}/"* | wc -l)"
+  if (( ${#tools} != ${available_tools} )); then
     printc -c 9 "» Some upgrading tools are not configured\n"
     echo "You have ${#tools} tools configured but ${#available_tools} tools in total"
     exit -1;
