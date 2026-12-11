@@ -6,3 +6,6 @@ config/docker/scan/config.json
 
 # Ruby bundle cache files
 config/home/bundle/cache
+
+# Opencode
+config/xdg/opencode/service.json
