@@ -100,7 +100,7 @@ return {
               function(state)
                 local node = state.tree:get_node()
                 local confirm =
-                  vim.fn.confirm(string.format('Delete "%s"?', node.path), '&Yes\n&No')
+                    vim.fn.confirm(string.format('Delete "%s"?', node.path), '&Yes\n&No')
                 if confirm ~= 1 then
                   return
                 end
@@ -128,6 +128,7 @@ return {
                   reveal_force_cwd = false,
                 })
               end,
+              desc = 'delete'
             },
             ['Y'] = {
               function(state)
