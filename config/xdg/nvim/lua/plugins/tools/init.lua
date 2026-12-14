@@ -12,45 +12,25 @@ return {
 
     vim.api.nvim_create_user_command('ToolsInstalled', function(opts)
       local packages = vim
-        .iter(require('mason-registry').get_installed_packages())
-        :fold({}, function(result, package)
-          table.insert(result, {
-            package_name = package.name,
-            lspconfig_name = vim.tbl_get(package.spec, 'neovim', 'lspconfig'),
-          })
+          .iter(require('mason-registry').get_installed_packages())
+          :fold({}, function(result, package)
+            table.insert(result, {
+              package_name = package.name,
+              lspconfig_name = vim.tbl_get(package.spec, 'neovim', 'lspconfig'),
+            })
 
-          return result
-        end)
+            return result
+          end)
       -- :totable()
 
       if opts.bang then
         local packages_file =
-          vim.fs.joinpath(vim.fn.stdpath('config'), 'lua/plugins/tools/packages.lua')
+            vim.fs.joinpath(vim.fn.stdpath('config'), 'lua/plugins/tools/packages.lua')
 
         -- Sort by lspconfig_name
         table.sort(packages, function(pck1, pck2)
           return pck1.lspconfig_name < pck2.lspconfig_name
         end)
-
-        -- Stringify each config
-        local list = vim.iter(packages):fold({}, function(result, package)
-          table.insert(result, vim.inspect(package, { newline = '', indent = '' }) .. ',')
-          return result
-        end)
-
-        -- Write to the file
-        vim.fn.writefile(
-          vim.fn.flatten({
-            'return {',
-            '-- Manual installation',
-            [[{ lspconfig_name = 'gitlab_duo' },]],
-            [[{ lspconfig_name = 'gitlab_lsp' },]],
-            '-- From ToolsInstalled',
-            list,
-            '}',
-          }),
-          packages_file
-        )
 
         -- Open the file (for formatting or manual editing)
         vim.cmd('tabedit ' .. vim.fn.fnameescape(packages_file))

@@ -1,7 +1,4 @@
 return {
-  -- Manual installation
-  { lspconfig_name = 'gitlab_duo' },
-  { lspconfig_name = 'gitlab_lsp' },
   -- From ToolsInstalled
   { lspconfig_name = 'bashls', package_name = 'bash-language-server' },
   { lspconfig_name = 'cssls', package_name = 'css-lsp' },
