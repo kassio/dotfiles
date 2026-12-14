@@ -5,7 +5,6 @@ return {
   { lspconfig_name = 'dockerls', package_name = 'dockerfile-language-server' },
   { lspconfig_name = 'elixirls', package_name = 'elixir-ls' },
   { lspconfig_name = 'expert', package_name = 'expert' },
-  { lspconfig_name = 'gitlab_ci_ls', package_name = 'gitlab-ci-ls' },
   { lspconfig_name = 'jqls', package_name = 'jq-lsp' },
   { lspconfig_name = 'jsonls', package_name = 'json-lsp' },
   { lspconfig_name = 'jsonnet_ls', package_name = 'jsonnet-language-server' },

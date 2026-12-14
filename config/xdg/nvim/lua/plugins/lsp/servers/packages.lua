@@ -1,8 +1,4 @@
 return {
-  -- Manual installation
-  { lspconfig_name = 'gitlab_duo' },
-  { lspconfig_name = 'gitlab_lsp' },
-  -- From ToolsInstalled
   {
     lspconfig_name = 'lua_ls',
     package_name = 'lua-language-server',
